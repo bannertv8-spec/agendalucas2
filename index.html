@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🩺 Prontuário Digital - Lucas Mendes</title>
+    <title>🩺 MedFlow Pro - Lucas Mendes</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         /* ============================================================
-           RESET & BASE
+           RESET & BASE - ULTRA MODERNO
            ============================================================ */
         * {
             margin: 0;
@@ -16,321 +17,44 @@
         }
 
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: #0a0a16;
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: #07070e;
             min-height: 100vh;
-            padding: 25px 20px;
-            background-image: radial-gradient(ellipse at 20% 30%, rgba(42, 125, 225, 0.06) 0%, transparent 60%),
-                              radial-gradient(ellipse at 80% 70%, rgba(39, 174, 96, 0.04) 0%, transparent 50%);
+            padding: 20px;
+            background-image:
+                radial-gradient(ellipse at 20% 20%, rgba(88, 101, 242, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255, 70, 70, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(0, 200, 255, 0.03) 0%, transparent 70%);
+            background-attachment: fixed;
         }
 
         /* ============================================================
-           CONTAINER PRINCIPAL
+           ANIMAÇÕES GLOBAIS
            ============================================================ */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        /* ============================================================
-           HEADER
-           ============================================================ */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 30px;
-            padding: 20px 28px;
-            background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(16px);
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .avatar {
-            width: 58px;
-            height: 58px;
-            border-radius: 18px;
-            background: linear-gradient(135deg, #2a7de1, #1a5cb0);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            color: white;
-            box-shadow: 0 8px 30px rgba(42, 125, 225, 0.25);
-        }
-
-        .header h1 {
-            color: #ffffff;
-            font-size: 26px;
-            font-weight: 700;
-        }
-
-        .header h1 span {
-            color: #4a9eff;
-        }
-
-        .header .sub {
-            color: #8899bb;
-            font-size: 14px;
-            font-weight: 400;
-        }
-
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .whatsapp-badge {
-            background: rgba(37, 211, 102, 0.12);
-            border: 1px solid rgba(37, 211, 102, 0.15);
-            padding: 8px 18px;
-            border-radius: 30px;
-            color: #25d366;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 500;
-        }
-
-        .whatsapp-badge i {
-            font-size: 18px;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background: #27ae60;
-            border-radius: 50%;
-            display: inline-block;
-            animation: pulse-dot 2s infinite;
-        }
-
-        @keyframes pulse-dot {
+        @keyframes float {
             0%,
             100% {
-                opacity: 1;
-                transform: scale(1);
+                transform: translateY(0px);
             }
             50% {
-                opacity: 0.4;
-                transform: scale(0.8);
+                transform: translateY(-10px);
             }
         }
 
-        /* ============================================================
-           GRID PRINCIPAL
-           ============================================================ */
-        .main-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 22px;
-            margin-bottom: 22px;
-        }
-
-        @media (max-width: 900px) {
-            .main-grid {
-                grid-template-columns: 1fr;
+        @keyframes glow {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(88, 101, 242, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(88, 101, 242, 0.2);
             }
         }
 
-        /* ============================================================
-           CARDS
-           ============================================================ */
-        .card {
-            background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(12px);
-            border-radius: 20px;
-            padding: 24px 26px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            border-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .card-title {
-            color: #e8edf5;
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .card-title i {
-            color: #4a9eff;
-            font-size: 18px;
-            width: 28px;
-            text-align: center;
-        }
-
-        /* ============================================================
-           FORMULÁRIO DE AGENDAMENTO
-           ============================================================ */
-        .form-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .form-group {
-            flex: 1;
-            min-width: 130px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 11px;
-            font-weight: 600;
-            color: #8899bb;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            margin-bottom: 5px;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 10px 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 12px;
-            color: #ffffff;
-            font-size: 14px;
-            transition: 0.3s;
-            outline: none;
-            font-family: inherit;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 60px;
-        }
-
-        .form-group input::placeholder,
-        .form-group textarea::placeholder {
-            color: #445566;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: #4a9eff;
-            background: rgba(255, 255, 255, 0.07);
-            box-shadow: 0 0 0 4px rgba(42, 125, 225, 0.1);
-        }
-
-        .form-group select option {
-            background: #1a1a2e;
-            color: #fff;
-        }
-
-        .form-group input[type="datetime-local"] {
-            color-scheme: dark;
-        }
-
-        .btn {
-            padding: 10px 24px;
-            border: none;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 14px;
-            cursor: pointer;
-            transition: 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #2a7de1, #1a5cb0);
-            color: white;
-            box-shadow: 0 8px 25px rgba(42, 125, 225, 0.2);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 35px rgba(42, 125, 225, 0.3);
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, #25d366, #1a8c4a);
-            color: white;
-            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.2);
-        }
-
-        .btn-success:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.3);
-        }
-
-        .btn-danger {
-            background: rgba(231, 76, 60, 0.15);
-            color: #e74c3c;
-            border: 1px solid rgba(231, 76, 60, 0.15);
-        }
-
-        .btn-danger:hover {
-            background: rgba(231, 76, 60, 0.25);
-        }
-
-        .btn-outline {
-            background: rgba(255, 255, 255, 0.05);
-            color: #b0c4de;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .btn-sm {
-            padding: 6px 14px;
-            font-size: 12px;
-            border-radius: 8px;
-        }
-
-        .btn-block {
-            width: 100%;
-            justify-content: center;
-        }
-
-        /* ============================================================
-           LISTA DE AGENDAMENTOS
-           ============================================================ */
-        .appointment-item {
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 14px;
-            padding: 14px 18px;
-            margin-bottom: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            transition: 0.3s;
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
+        @keyframes slideUp {
             from {
                 opacity: 0;
-                transform: translateY(12px);
+                transform: translateY(30px);
             }
             to {
                 opacity: 1;
@@ -338,111 +62,739 @@
             }
         }
 
-        .appointment-item:hover {
-            background: rgba(255, 255, 255, 0.06);
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.95);
+                opacity: 0.7;
+            }
         }
 
-        .appointment-item .info {
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .animate-on-load {
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        /* ============================================================
+           CONTAINER PRINCIPAL
+           ============================================================ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ============================================================
+           HEADER - ULTRA MODERNO
+           ============================================================ */
+        .header {
             display: flex;
-            flex-direction: column;
-            gap: 2px;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 28px;
+            animation: slideUp 0.5s ease;
+            position: relative;
+            overflow: hidden;
         }
 
-        .appointment-item .info .nome {
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.05), rgba(255, 70, 70, 0.02));
+            pointer-events: none;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-wrapper {
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #5865f2, #4752c4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 10px 40px rgba(88, 101, 242, 0.3);
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #5865f2, #ff6b6b, #5865f2);
+            background-size: 300% 300%;
+            z-index: -1;
+            animation: gradientMove 4s ease infinite;
+            opacity: 0.5;
+        }
+
+        .header h1 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .header h1 .highlight {
+            background: linear-gradient(135deg, #5865f2, #8b5cf6, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .sub {
+            color: #8a8fa8;
+            font-size: 13px;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .header .sub .badge-cras {
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.2), rgba(139, 92, 246, 0.2));
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: #8b5cf6;
+            font-weight: 600;
+            border: 1px solid rgba(139, 92, 246, 0.15);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .header-right .whatsapp-badge {
+            background: rgba(37, 211, 102, 0.08);
+            border: 1px solid rgba(37, 211, 102, 0.12);
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: #25d366;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .header-right .whatsapp-badge:hover {
+            background: rgba(37, 211, 102, 0.15);
+            transform: scale(1.02);
+        }
+
+        .header-right .whatsapp-badge i {
+            font-size: 20px;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(39, 174, 96, 0.08);
+            border-radius: 30px;
+            border: 1px solid rgba(39, 174, 96, 0.1);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #2ecc71;
+            border-radius: 50%;
+            animation: pulse-ring 2s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.3);
+        }
+
+        .status-indicator span {
+            color: #8a8fa8;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* ============================================================
+           RELÓGIO / AGENDA - DESTAQUE
+           ============================================================ */
+        .clock-section {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 25px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            margin-bottom: 28px;
+            animation: slideUp 0.6s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: linear-gradient(135deg, rgba(88, 101, 242, 0.03), rgba(139, 92, 246, 0.02));
+        }
+
+        .clock-display {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .clock-display .time {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #8a8fa8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .clock-display .date {
+            color: #8a8fa8;
+            font-size: 16px;
+            font-weight: 500;
+            padding-left: 20px;
+            border-left: 2px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .clock-display .date .day {
             color: #ffffff;
             font-weight: 600;
-            font-size: 15px;
         }
 
-        .appointment-item .info .detalhes {
-            color: #7788aa;
-            font-size: 13px;
+        .agenda-resumo {
             display: flex;
+            align-items: center;
+            gap: 25px;
             flex-wrap: wrap;
+        }
+
+        .agenda-resumo .item {
+            text-align: center;
+        }
+
+        .agenda-resumo .item .numero {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .agenda-resumo .item .label {
+            font-size: 11px;
+            color: #8a8fa8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .agenda-resumo .item .numero.hoje {
+            color: #5865f2;
+        }
+        .agenda-resumo .item .numero.amanha {
+            color: #8b5cf6;
+        }
+        .agenda-resumo .item .numero.alerta {
+            color: #ff6b6b;
+        }
+
+        /* ============================================================
+           GRID PRINCIPAL - 3 COLUNAS
+           ============================================================ */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.9fr 1fr;
+            gap: 22px;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================================
+           CARDS - GLASSMORPHISM PREMIUM
+           ============================================================ */
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 24px 26px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            animation: slideUp 0.7s ease forwards;
+            opacity: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        .card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .card:hover {
+            border-color: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(88, 101, 242, 0.3), transparent);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .card .card-title {
+            color: #e8edf5;
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
             gap: 12px;
         }
 
-        .appointment-item .info .detalhes i {
-            color: #4a9eff;
-            width: 16px;
+        .card .card-title i {
+            font-size: 20px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(88, 101, 242, 0.1);
+            border-radius: 10px;
+            color: #5865f2;
         }
 
-        .appointment-item .actions {
+        .card .card-title .icon-purple i {
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+        }
+
+        .card .card-title .icon-red i {
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+        }
+
+        .card .card-title .icon-green i {
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+        }
+
+        .card .card-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 30px;
+            background: rgba(88, 101, 242, 0.1);
+            color: #5865f2;
+            border: 1px solid rgba(88, 101, 242, 0.08);
+        }
+
+        /* ============================================================
+           FORMULÁRIO
+           ============================================================ */
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #8a8fa8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            color: #ffffff;
+            font-size: 14px;
+            transition: all 0.3s;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #5865f2;
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 0 4px rgba(88, 101, 242, 0.08);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #556688;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        /* ============================================================
+           BOTÕES - MODERNOS
+           ============================================================ */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .btn:hover::after {
+            opacity: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #5865f2, #4752c4);
+            color: white;
+            box-shadow: 0 8px 30px rgba(88, 101, 242, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(88, 101, 242, 0.35);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #2ecc71, #1a9c54);
+            color: white;
+            box-shadow: 0 8px 30px rgba(46, 204, 113, 0.2);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b, #e74c3c);
+            color: white;
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.2);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128C7E);
+            color: white;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.03);
+            color: #b0c4de;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+            border-radius: 10px;
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        /* ============================================================
+           LISTAS
+           ============================================================ */
+        .scroll-area {
+            max-height: 320px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .scroll-area::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .scroll-area::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+        }
+
+        .scroll-area::-webkit-scrollbar-thumb {
+            background: rgba(88, 101, 242, 0.2);
+            border-radius: 10px;
+        }
+
+        /* ============================================================
+           ITENS DE LISTA
+           ============================================================ */
+        .list-item {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: all 0.3s;
+            animation: slideUp 0.3s ease;
+        }
+
+        .list-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.06);
+        }
+
+        .list-item .info .nome {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .list-item .info .detalhes {
+            color: #8a8fa8;
+            font-size: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 2px;
+        }
+
+        .list-item .info .detalhes i {
+            color: #5865f2;
+            width: 14px;
+        }
+
+        .list-item .actions {
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
         .status-tag {
-            padding: 4px 12px;
+            padding: 4px 14px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: 600;
-            background: rgba(39, 174, 96, 0.12);
-            color: #27ae60;
-            border: 1px solid rgba(39, 174, 96, 0.1);
+        }
+
+        .status-tag.agendado {
+            background: rgba(88, 101, 242, 0.1);
+            color: #5865f2;
+            border: 1px solid rgba(88, 101, 242, 0.08);
         }
 
         .status-tag.hoje {
-            background: rgba(42, 125, 225, 0.12);
-            color: #4a9eff;
-            border-color: rgba(42, 125, 225, 0.1);
-        }
-
-        .status-tag.passado {
-            background: rgba(231, 76, 60, 0.1);
-            color: #e74c3c;
-            border-color: rgba(231, 76, 60, 0.1);
+            background: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+            border: 1px solid rgba(46, 204, 113, 0.08);
+            animation: pulse-ring 2s ease-in-out infinite;
         }
 
         .status-tag.amanha {
-            background: rgba(241, 196, 15, 0.1);
-            color: #f1c40f;
-            border-color: rgba(241, 196, 15, 0.1);
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+            border: 1px solid rgba(139, 92, 246, 0.08);
+        }
+
+        .status-tag.passado {
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 107, 107, 0.08);
         }
 
         /* ============================================================
-           RELATÓRIOS / EVOLUÇÃO
+           RELATÓRIOS
            ============================================================ */
         .relatorio-item {
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.02);
             border-radius: 14px;
             padding: 14px 18px;
             margin-bottom: 10px;
-            border-left: 3px solid #4a9eff;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 3px solid #5865f2;
+            border: 1px solid rgba(255, 255, 255, 0.04);
             border-left-width: 4px;
+            transition: 0.3s;
+        }
+
+        .relatorio-item:hover {
+            background: rgba(255, 255, 255, 0.03);
         }
 
         .relatorio-item .data {
             color: #667788;
-            font-size: 12px;
+            font-size: 11px;
         }
 
         .relatorio-item .texto {
             color: #d0d8e8;
-            font-size: 14px;
+            font-size: 13px;
             margin-top: 4px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         .relatorio-item .texto i {
-            color: #4a9eff;
+            color: #5865f2;
             margin-right: 6px;
         }
 
         /* ============================================================
-           RECEITAS E EXAMES (ARQUIVOS)
+           ARQUIVOS
            ============================================================ */
         .arquivo-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 10px 14px;
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.02);
             border-radius: 12px;
             margin-bottom: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: 0.3s;
+        }
+
+        .arquivo-item:hover {
+            background: rgba(255, 255, 255, 0.04);
         }
 
         .arquivo-item .file-info {
@@ -454,43 +806,38 @@
 
         .arquivo-item .file-info i {
             font-size: 22px;
-            color: #4a9eff;
+            color: #5865f2;
         }
 
         .arquivo-item .file-info .nome {
             color: #ffffff;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         .arquivo-item .file-info .tamanho {
             color: #667788;
-            font-size: 12px;
-        }
-
-        .arquivo-item .file-actions {
-            display: flex;
-            gap: 8px;
+            font-size: 11px;
         }
 
         .file-upload-area {
-            border: 2px dashed rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 20px;
+            border: 2px dashed rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 24px;
             text-align: center;
             color: #667788;
-            transition: 0.3s;
+            transition: all 0.3s;
             cursor: pointer;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .file-upload-area:hover {
-            border-color: rgba(42, 125, 225, 0.3);
+            border-color: rgba(88, 101, 242, 0.2);
             background: rgba(255, 255, 255, 0.02);
         }
 
         .file-upload-area i {
-            font-size: 32px;
-            color: #4a9eff;
+            font-size: 36px;
+            color: #5865f2;
             display: block;
             margin-bottom: 8px;
         }
@@ -500,26 +847,22 @@
         }
 
         /* ============================================================
-           SCROLL
+           EMPTY STATE
            ============================================================ */
-        .scroll-area {
-            max-height: 280px;
-            overflow-y: auto;
-            padding-right: 4px;
+        .empty-state {
+            text-align: center;
+            padding: 30px 10px;
+            color: #445566;
         }
 
-        .scroll-area::-webkit-scrollbar {
-            width: 4px;
+        .empty-state i {
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.03);
+            margin-bottom: 10px;
         }
 
-        .scroll-area::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 10px;
-        }
-
-        .scroll-area::-webkit-scrollbar-thumb {
-            background: rgba(42, 125, 225, 0.2);
-            border-radius: 10px;
+        .empty-state p {
+            font-size: 13px;
         }
 
         /* ============================================================
@@ -529,28 +872,17 @@
             position: fixed;
             bottom: 30px;
             right: 30px;
-            max-width: 400px;
+            max-width: 420px;
             background: rgba(16, 16, 32, 0.96);
-            backdrop-filter: blur(20px);
-            border-radius: 16px;
-            padding: 20px 24px;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(30px);
+            border-radius: 20px;
+            padding: 22px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
             display: none;
             z-index: 999;
-            animation: notifSlide 0.4s ease;
-            border-left: 4px solid #4a9eff;
-        }
-
-        @keyframes notifSlide {
-            from {
-                opacity: 0;
-                transform: translateX(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+            animation: slideUp 0.4s ease;
+            border-left: 4px solid #5865f2;
         }
 
         .notification.show {
@@ -559,7 +891,7 @@
 
         .notification .titulo {
             color: #fff;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 15px;
             display: flex;
             align-items: center;
@@ -567,14 +899,14 @@
         }
 
         .notification .titulo i {
-            color: #4a9eff;
+            color: #5865f2;
         }
 
         .notification .mensagem {
-            color: #8899bb;
+            color: #8a8fa8;
             font-size: 13px;
-            margin-top: 5px;
-            line-height: 1.5;
+            margin-top: 6px;
+            line-height: 1.6;
         }
 
         .notification .hora {
@@ -585,62 +917,59 @@
         }
 
         /* ============================================================
-           EMPTY STATE
-           ============================================================ */
-        .empty-state {
-            text-align: center;
-            padding: 25px 10px;
-            color: #445566;
-        }
-
-        .empty-state i {
-            font-size: 36px;
-            color: rgba(255, 255, 255, 0.04);
-            margin-bottom: 10px;
-        }
-
-        .empty-state p {
-            font-size: 14px;
-        }
-
-        /* ============================================================
            RESPONSIVO
            ============================================================ */
+        @media (max-width: 992px) {
+            .clock-section {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .clock-display {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .clock-display .date {
+                border-left: none;
+                padding-left: 0;
+            }
+
+            .agenda-resumo {
+                justify-content: center;
+            }
+        }
+
         @media (max-width: 768px) {
             .header {
-                padding: 16px 20px;
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .header-left {
+                flex-direction: column;
             }
 
             .header h1 {
-                font-size: 20px;
+                font-size: 22px;
             }
 
-            .avatar {
-                width: 46px;
-                height: 46px;
-                font-size: 20px;
+            .header-right {
+                justify-content: center;
+            }
+
+            .clock-display .time {
+                font-size: 36px;
             }
 
             .card {
-                padding: 18px 18px;
+                padding: 18px;
             }
 
-            .form-group {
+            .form-row .form-group {
                 min-width: 100%;
-            }
-
-            .appointment-item {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .appointment-item .actions {
-                justify-content: flex-end;
-            }
-
-            .whatsapp-badge {
-                font-size: 12px;
-                padding: 5px 12px;
             }
 
             .notification {
@@ -649,16 +978,23 @@
                 max-width: none;
                 bottom: 20px;
             }
+
+            .btn-group {
+                flex-direction: column;
+            }
         }
 
         @media (max-width: 480px) {
-            .header-left {
-                flex-wrap: wrap;
+            .clock-display .time {
+                font-size: 28px;
+            }
+
+            .agenda-resumo .item .numero {
+                font-size: 22px;
             }
 
             .header .sub {
-                font-size: 12px;
-                width: 100%;
+                font-size: 11px;
             }
         }
     </style>
@@ -672,162 +1008,173 @@
         ============================================================ -->
         <header class="header">
             <div class="header-left">
-                <div class="avatar">
-                    <i class="fas fa-user"></i>
+                <div class="logo-wrapper">
+                    <div class="logo-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
                 </div>
                 <div>
-                    <h1>Prontuário <span>Lucas</span></h1>
+                    <h1>Med<span class="highlight">Flow</span> Pro</h1>
                     <div class="sub">
-                        <i class="fas fa-id-card" style="color:#4a9eff;"></i>
-                        Paciente: Lucas Mendes | CPF: 277.696.XXX-XX
+                        <i class="fas fa-user-circle" style="color:#5865f2;"></i>
+                        Lucas Mendes
+                        <span class="badge-cras"><i class="fas fa-fingerprint"></i> CRAS 277696</span>
                     </div>
                 </div>
             </div>
             <div class="header-right">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span>Online</span>
+                </div>
                 <div class="whatsapp-badge">
                     <i class="fab fa-whatsapp"></i>
                     +55 12 98846-1978
                 </div>
-                <span class="status-dot"></span>
             </div>
         </header>
 
         <!-- ============================================================
-        GRID PRINCIPAL (2 colunas)
+        RELÓGIO / AGENDA
+        ============================================================ -->
+        <div class="clock-section">
+            <div class="clock-display">
+                <div class="time" id="relogio">00:00:00</div>
+                <div class="date">
+                    <span class="day" id="diaSemana">Segunda</span>,
+                    <span id="dataCompleta">01/01/2024</span>
+                </div>
+            </div>
+            <div class="agenda-resumo">
+                <div class="item">
+                    <div class="numero" id="totalConsultas">0</div>
+                    <div class="label">Total</div>
+                </div>
+                <div class="item">
+                    <div class="numero hoje" id="hojeCount">0</div>
+                    <div class="label">Hoje</div>
+                </div>
+                <div class="item">
+                    <div class="numero amanha" id="amanhaCount">0</div>
+                    <div class="label">Amanhã</div>
+                </div>
+                <div class="item">
+                    <div class="numero alerta" id="alertaCount">0</div>
+                    <div class="label">Alertas</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        GRID PRINCIPAL - 3 COLUNAS
         ============================================================ -->
         <div class="main-grid">
 
-            <!-- ========== COLUNA ESQUERDA ========== -->
-            <div>
-
-                <!-- CARD: AGENDAMENTOS -->
-                <div class="card" style="margin-bottom:22px;">
+            <!-- ====== COLUNA 1: AGENDAMENTOS ====== -->
+            <div class="card">
+                <div class="card-header">
                     <div class="card-title">
                         <i class="fas fa-calendar-plus"></i>
                         Agendamentos
                     </div>
+                    <span class="card-badge" id="qtdAgendamentos">0</span>
+                </div>
 
-                    <div class="form-row" style="margin-bottom:14px;">
-                        <div class="form-group">
-                            <label>Paciente</label>
-                            <input type="text" id="pacienteInput" value="Lucas Mendes" readonly style="opacity:0.7;">
-                        </div>
-                        <div class="form-group">
-                            <label>Médico</label>
-                            <input type="text" id="medicoInput" placeholder="Dr. Especialista">
-                        </div>
-                        <div class="form-group">
-                            <label>Data/Hora</label>
-                            <input type="datetime-local" id="dataInput">
-                        </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Médico</label>
+                        <input type="text" id="medicoInput" placeholder="Dr. Especialista">
                     </div>
-
-                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
-                        <button class="btn btn-primary" onclick="adicionarAgendamento()">
-                            <i class="fas fa-plus"></i> Agendar
-                        </button>
-                        <button class="btn btn-success" onclick="enviarWhatsApp()">
-                            <i class="fab fa-whatsapp"></i> Enviar Alerta
-                        </button>
-                    </div>
-
-                    <div class="scroll-area" id="appointmentsList">
-                        <!-- Inserido via JS -->
+                    <div class="form-group">
+                        <label>Data/Hora</label>
+                        <input type="datetime-local" id="dataInput">
                     </div>
                 </div>
 
-                <!-- CARD: RELATÓRIOS / EVOLUÇÃO -->
-                <div class="card">
-                    <div class="card-title">
-                        <i class="fas fa-file-medical-alt"></i>
-                        Relatórios / Evolução
-                    </div>
-
-                    <div class="form-row" style="margin-bottom:12px;">
-                        <div class="form-group">
-                            <label>Novo Relatório</label>
-                            <textarea id="relatorioInput" placeholder="Descreva a evolução do paciente..."></textarea>
-                        </div>
-                    </div>
-                    <button class="btn btn-primary btn-block" onclick="adicionarRelatorio()">
-                        <i class="fas fa-save"></i> Salvar Relatório
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="adicionarAgendamento()">
+                        <i class="fas fa-plus"></i> Agendar
                     </button>
-
-                    <div style="margin-top:16px;">
-                        <div class="scroll-area" id="relatoriosList">
-                            <!-- Inserido via JS -->
-                        </div>
-                    </div>
+                    <button class="btn btn-whatsapp" onclick="enviarWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> Alerta WhatsApp
+                    </button>
                 </div>
 
+                <div style="margin-top:16px;">
+                    <div class="scroll-area" id="appointmentsList">
+                        <!-- Renderizado via JS -->
+                    </div>
+                </div>
             </div>
 
-            <!-- ========== COLUNA DIREITA ========== -->
-            <div>
+            <!-- ====== COLUNA 2: RELATÓRIOS ====== -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title icon-purple">
+                        <i class="fas fa-file-medical-alt"></i>
+                        Relatórios
+                    </div>
+                    <span class="card-badge" id="qtdRelatorios">0</span>
+                </div>
 
-                <!-- CARD: RECEITAS E EXAMES -->
-                <div class="card" style="margin-bottom:22px;">
-                    <div class="card-title">
+                <div class="form-group">
+                    <label>Novo Relatório</label>
+                    <textarea id="relatorioInput" placeholder="Descreva a evolução do paciente..."></textarea>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="adicionarRelatorio()">
+                    <i class="fas fa-save"></i> Salvar Relatório
+                </button>
+
+                <div style="margin-top:14px;">
+                    <div class="scroll-area" id="relatoriosList">
+                        <!-- Renderizado via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== COLUNA 3: RECEITAS & EXAMES ====== -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title icon-green">
                         <i class="fas fa-prescription"></i>
-                        Receitas &amp; Exames
+                        Receitas & Exames
                     </div>
-
-                    <div class="file-upload-area" onclick="document.getElementById('fileInput').click()">
-                        <i class="fas fa-cloud-upload-alt"></i>
-                        <div style="font-size:14px; color:#8899bb;">
-                            Clique para enviar arquivo<br>
-                            <span style="font-size:12px; color:#445566;">PDF, JPG, PNG, DOC</span>
-                        </div>
-                        <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
-                    </div>
-
-                    <div class="scroll-area" id="arquivosList">
-                        <!-- Inserido via JS -->
-                    </div>
+                    <span class="card-badge" id="qtdArquivos">0</span>
                 </div>
 
-                <!-- CARD: ESTATÍSTICAS / INFO -->
-                <div class="card">
-                    <div class="card-title">
-                        <i class="fas fa-chart-pie"></i>
-                        Resumo do Paciente
+                <div class="file-upload-area" onclick="document.getElementById('fileInput').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <div style="font-size:14px; color:#8a8fa8;">
+                        Clique para enviar arquivo
                     </div>
-
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-                        <div style="background:rgba(255,255,255,0.03); border-radius:12px; padding:14px; text-align:center;">
-                            <div style="font-size:28px; font-weight:700; color:#4a9eff;" id="totalConsultas">0</div>
-                            <div style="font-size:12px; color:#667788;">Consultas</div>
-                        </div>
-                        <div style="background:rgba(255,255,255,0.03); border-radius:12px; padding:14px; text-align:center;">
-                            <div style="font-size:28px; font-weight:700; color:#27ae60;" id="totalArquivos">0</div>
-                            <div style="font-size:12px; color:#667788;">Arquivos</div>
-                        </div>
-                        <div style="background:rgba(255,255,255,0.03); border-radius:12px; padding:14px; text-align:center;">
-                            <div style="font-size:28px; font-weight:700; color:#f1c40f;" id="totalRelatorios">0</div>
-                            <div style="font-size:12px; color:#667788;">Relatórios</div>
-                        </div>
-                        <div style="background:rgba(255,255,255,0.03); border-radius:12px; padding:14px; text-align:center;">
-                            <div style="font-size:28px; font-weight:700; color:#e74c3c;" id="alertasPendentes">0</div>
-                            <div style="font-size:12px; color:#667788;">Alertas</div>
-                        </div>
+                    <div style="font-size:11px; color:#445566; margin-top:4px;">
+                        PDF, JPG, PNG, DOC, DOCX
                     </div>
-
-                    <div style="margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.05);">
-                        <button class="btn btn-danger btn-block" onclick="limparTudo()">
-                            <i class="fas fa-trash-alt"></i> Limpar todos os dados
-                        </button>
-                    </div>
+                    <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
                 </div>
 
+                <div class="scroll-area" id="arquivosList">
+                    <!-- Renderizado via JS -->
+                </div>
+
+                <div style="margin-top:12px;">
+                    <button class="btn btn-danger btn-block btn-sm" onclick="limparTudo()">
+                        <i class="fas fa-trash-alt"></i> Limpar todos os dados
+                    </button>
+                </div>
             </div>
+
         </div>
 
         <!-- ============================================================
         RODAPÉ
         ============================================================ -->
-        <footer style="text-align:center; color:#445566; font-size:13px; margin-top:20px; padding:15px 0; border-top:1px solid rgba(255,255,255,0.03);">
-            <i class="fas fa-heart" style="color:#e74c3c;"></i>
-            Prontuário Digital - Lucas Mendes &bull; Dados salvos localmente
+        <footer style="text-align:center; color:#445566; font-size:12px; margin-top:20px; padding:15px 0; border-top:1px solid rgba(255,255,255,0.02);">
+            <i class="fas fa-heart" style="color:#ff6b6b;"></i>
+            MedFlow Pro &bull; Lucas Mendes &bull; CRAS 277696
+            <span style="display:inline-block; margin:0 10px;">|</span>
+            <i class="fas fa-shield-alt" style="color:#5865f2;"></i>
+            Dados salvos localmente
         </footer>
 
     </div>
@@ -845,7 +1192,7 @@
     </div>
 
     <!-- ============================================================
-    SCRIPT
+    SCRIPT COMPLETO
     ============================================================ -->
     <script>
         // ============================================================
@@ -857,7 +1204,7 @@
             arquivos: []
         };
 
-        const CHAVE = 'prontuarioLucas';
+        const CHAVE = 'medflow_lucas';
 
         function carregarDados() {
             const salvo = localStorage.getItem(CHAVE);
@@ -875,6 +1222,8 @@
                 const agora = new Date();
                 const amanha = new Date(agora);
                 amanha.setDate(amanha.getDate() + 1);
+                const depois = new Date(agora);
+                depois.setDate(depois.getDate() + 2);
 
                 dados.agendamentos = [{
                     id: Date.now() + 1,
@@ -886,12 +1235,21 @@
                     paciente: 'Lucas Mendes',
                     medico: 'Dra. Mariana Souza - Dermatologista',
                     data: amanha.toISOString()
+                }, {
+                    id: Date.now() + 3,
+                    paciente: 'Lucas Mendes',
+                    medico: 'Dr. Paulo Mendes - Ortopedista',
+                    data: depois.toISOString()
                 }];
 
                 dados.relatorios = [{
                     id: Date.now() + 10,
-                    texto: 'Paciente compareceu à consulta, apresentando melhora significativa. Pressão arterial controlada. Segue com medicação.',
+                    texto: 'Paciente apresentou melhora significativa. Pressão arterial controlada. Segue com medicação.',
                     data: new Date().toISOString()
+                }, {
+                    id: Date.now() + 11,
+                    texto: 'Exames de rotina realizados. Todos os parâmetros dentro da normalidade.',
+                    data: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
                 }];
 
                 dados.arquivos = [{
@@ -916,6 +1274,28 @@
         function salvarDados() {
             localStorage.setItem(CHAVE, JSON.stringify(dados));
         }
+
+        // ============================================================
+        //  RELÓGIO EM TEMPO REAL
+        // ============================================================
+        function atualizarRelogio() {
+            const agora = new Date();
+            const horas = String(agora.getHours()).padStart(2, '0');
+            const minutos = String(agora.getMinutes()).padStart(2, '0');
+            const segundos = String(agora.getSeconds()).padStart(2, '0');
+            document.getElementById('relogio').textContent = `${horas}:${minutos}:${segundos}`;
+
+            const dias = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+            document.getElementById('diaSemana').textContent = dias[agora.getDay()];
+            document.getElementById('dataCompleta').textContent = agora.toLocaleDateString('pt-BR', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        setInterval(atualizarRelogio, 1000);
+        atualizarRelogio();
 
         // ============================================================
         //  AGENDAMENTOS
@@ -944,8 +1324,13 @@
 
             mostrarNotificacao('✅ Agendado!', `Consulta com ${medico} marcada com sucesso.`);
 
-            // Verifica alertas
-            verificarAlertas(novo);
+            // Dispara alerta via WhatsApp automaticamente se for hoje ou amanhã
+            const diff = (new Date(novo.data).getTime() - new Date().getTime()) / (1000 * 60 * 60);
+            if (diff > 0 && diff < 48) {
+                setTimeout(() => {
+                    enviarWhatsAppAuto(novo);
+                }, 2000);
+            }
         }
 
         function deletarAgendamento(id) {
@@ -986,7 +1371,7 @@
         }
 
         // ============================================================
-        //  ARQUIVOS (RECEITAS E EXAMES)
+        //  ARQUIVOS
         // ============================================================
         document.getElementById('fileInput').addEventListener('change', function(e) {
             const files = this.files;
@@ -994,31 +1379,23 @@
 
             for (let i = 0; i < files.length; i++) {
                 const file = files[i];
-                const tamanho = (file.size / 1024).toFixed(1) + ' KB';
-                if (file.size > 1024 * 1024) {
-                    const mb = (file.size / (1024 * 1024)).toFixed(1) + ' MB';
-                    dados.arquivos.push({
-                        id: Date.now() + i,
-                        nome: file.name,
-                        tamanho: mb,
-                        tipo: file.name.split('.').pop().toLowerCase(),
-                        data: new Date().toISOString()
-                    });
-                } else {
-                    dados.arquivos.push({
-                        id: Date.now() + i,
-                        nome: file.name,
-                        tamanho: tamanho,
-                        tipo: file.name.split('.').pop().toLowerCase(),
-                        data: new Date().toISOString()
-                    });
-                }
+                const tamanho = file.size > 1024 * 1024 ?
+                    (file.size / (1024 * 1024)).toFixed(1) + ' MB' :
+                    (file.size / 1024).toFixed(1) + ' KB';
+
+                dados.arquivos.push({
+                    id: Date.now() + i,
+                    nome: file.name,
+                    tamanho: tamanho,
+                    tipo: file.name.split('.').pop().toLowerCase(),
+                    data: new Date().toISOString()
+                });
             }
 
             salvarDados();
             renderizarTudo();
             this.value = '';
-            mostrarNotificacao('📎 Arquivo(s) enviado(s)!', `${files.length} arquivo(s) adicionado(s) com sucesso.`);
+            mostrarNotificacao('📎 Enviado!', `${files.length} arquivo(s) adicionado(s).`);
         });
 
         function deletarArquivo(id) {
@@ -1028,34 +1405,55 @@
             renderizarTudo();
         }
 
-        function baixarArquivo(nome) {
-            mostrarNotificacao('📥 Download', `Iniciando download de ${nome} (simulado).`);
+        // ============================================================
+        //  WHATSAPP - ALERTAS AUTOMÁTICOS
+        // ============================================================
+        const NUMERO_WHATSAPP = '12988461978';
+
+        function enviarWhatsApp() {
+            const msg = gerarMensagemWhatsApp();
+            const url = `https://wa.me/55${NUMERO_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+            mostrarNotificacao('💬 WhatsApp', 'Abrindo conversa para enviar alerta.');
         }
 
-        // ============================================================
-        //  WHATSAPP (ENVIAR ALERTA)
-        // ============================================================
-        function enviarWhatsApp() {
-            const numero = '12988461978';
+        function enviarWhatsAppAuto(consulta) {
+            const d = new Date(consulta.data);
+            const dataF = d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit',
+                minute: '2-digit' });
+
+            const msg = `🔔 *ALERTA AUTOMÁTICO - MEDFLOW PRO*\n\n` +
+                `👤 *Paciente:* Lucas Mendes\n` +
+                `📋 *CRAS:* 277696\n` +
+                `📅 *Consulta:* ${dataF}\n` +
+                `👨‍⚕️ *Médico:* ${consulta.medico}\n\n` +
+                `⚠️ *Lembrete:* Não se esqueça de levar todos os exames!\n` +
+                `📍 Compareça com 15 minutos de antecedência.`;
+
+            const url = `https://wa.me/55${NUMERO_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        function gerarMensagemWhatsApp() {
             const agora = new Date();
             const dataStr = agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit',
                 minute: '2-digit' });
 
-            // Pegar próximas consultas
             const proximas = dados.agendamentos
                 .filter(a => new Date(a.data) > new Date())
                 .sort((a, b) => new Date(a.data) - new Date(b.data))
-                .slice(0, 3);
+                .slice(0, 5);
 
-            let msg = '🏥 *Lembrete de Consultas - Lucas Mendes*\n\n';
+            let msg = `🏥 *MEDFLOW PRO - ALERTA DE CONSULTAS*\n\n`;
             msg += `📅 *Data:* ${dataStr}\n`;
             msg += `👤 *Paciente:* Lucas Mendes\n`;
+            msg += `📋 *CRAS:* 277696\n`;
             msg += `📞 *Contato:* (12) 98846-1978\n\n`;
 
             if (proximas.length === 0) {
                 msg += '✅ Nenhuma consulta agendada para os próximos dias.';
             } else {
-                msg += '*📋 Próximas consultas:*\n';
+                msg += '*📋 PRÓXIMAS CONSULTAS:*\n';
                 proximas.forEach((c, idx) => {
                     const d = new Date(c.data);
                     const dataF = d.toLocaleDateString('pt-BR') + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit',
@@ -1064,31 +1462,14 @@
                 });
             }
 
-            msg += '\n*🔔 Lembre-se de levar todos os exames!*';
-
-            const url = `https://wa.me/55${numero}?text=${encodeURIComponent(msg)}`;
-            window.open(url, '_blank');
-
-            mostrarNotificacao('💬 WhatsApp', 'Abrindo conversa para enviar alerta.');
+            msg += '\n🔔 *Lembre-se de levar todos os exames!*';
+            return msg;
         }
 
         // ============================================================
-        //  ALERTAS AUTOMÁTICOS
+        //  ALERTAS AUTOMÁTICOS (verificação a cada 30s)
         // ============================================================
-        function verificarAlertas(novo) {
-            const d = new Date(novo.data);
-            const agora = new Date();
-            const diffHoras = (d.getTime() - agora.getTime()) / (1000 * 60 * 60);
-
-            if (diffHoras > 0 && diffHoras < 24) {
-                setTimeout(() => {
-                    mostrarNotificacao('🔔 Alerta!',
-                        `Consulta com ${novo.medico} em ${Math.round(diffHoras)} horas.`);
-                }, 3000);
-            }
-        }
-
-        function verificarNotificacoes() {
+        function verificarAlertas() {
             const agora = new Date();
             dados.agendamentos.forEach(item => {
                 const d = new Date(item.data);
@@ -1098,9 +1479,11 @@
                 if (diffHoras > 20 && diffHoras < 28) {
                     const chave = `alert_${item.id}_1dia`;
                     if (!localStorage.getItem(chave)) {
-                        mostrarNotificacao('📅 1 dia antes!',
-                            `Amanhã você tem consulta com ${item.medico}.`);
+                        mostrarNotificacao('📅 Alerta 1 dia!',
+                            `Amanhã: consulta com ${item.medico} às ${d.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'})}`);
                         localStorage.setItem(chave, 'true');
+                        // Envia WhatsApp automático
+                        enviarWhatsAppAuto(item);
                     }
                 }
 
@@ -1109,8 +1492,9 @@
                     const chave = `alert_${item.id}_3h`;
                     if (!localStorage.getItem(chave)) {
                         mostrarNotificacao('⏰ 3 horas!',
-                            `Sua consulta com ${item.medico} é em 3 horas.`);
+                            `Consulta com ${item.medico} em 3 horas.`);
                         localStorage.setItem(chave, 'true');
+                        enviarWhatsAppAuto(item);
                     }
                 }
 
@@ -1119,8 +1503,9 @@
                     const chave = `alert_${item.id}_1h`;
                     if (!localStorage.getItem(chave)) {
                         mostrarNotificacao('🚨 1 hora!',
-                            `Sua consulta com ${item.medico} é em 1 hora!`);
+                            `Consulta com ${item.medico} em 1 hora!`);
                         localStorage.setItem(chave, 'true');
+                        enviarWhatsAppAuto(item);
                     }
                 }
 
@@ -1129,8 +1514,9 @@
                     const chave = `alert_${item.id}_30min`;
                     if (!localStorage.getItem(chave)) {
                         mostrarNotificacao('⚠️ 30 min!',
-                            `Sua consulta com ${item.medico} é em 30 minutos!`);
+                            `Consulta com ${item.medico} em 30 minutos!`);
                         localStorage.setItem(chave, 'true');
+                        enviarWhatsAppAuto(item);
                     }
                 }
             });
@@ -1152,15 +1538,15 @@
             clearTimeout(window.notifTimeout);
             window.notifTimeout = setTimeout(() => {
                 notif.classList.remove('show');
-            }, 7000);
+            }, 8000);
         }
 
         // ============================================================
         //  LIMPAR TUDO
         // ============================================================
         function limparTudo() {
-            if (!confirm('⚠️ Tem certeza? Isso apagará TODOS os dados permanentemente!')) return;
-            if (!confirm('Última confirmação: deseja realmente limpar tudo?')) return;
+            if (!confirm('⚠️ Apagar TODOS os dados permanentemente?')) return;
+            if (!confirm('Última confirmação?')) return;
 
             dados.agendamentos = [];
             dados.relatorios = [];
@@ -1184,6 +1570,8 @@
             const container = document.getElementById('appointmentsList');
             const sorted = [...dados.agendamentos].sort((a, b) => new Date(a.data) - new Date(b.data));
 
+            document.getElementById('qtdAgendamentos').textContent = sorted.length;
+
             if (sorted.length === 0) {
                 container.innerHTML = `
                     <div class="empty-state">
@@ -1201,18 +1589,15 @@
 
                 const agora = new Date();
                 const diffHoras = (d.getTime() - agora.getTime()) / (1000 * 60 * 60);
-                let status = 'status-tag';
-                if (diffHoras < 0) status += ' passado';
-                else if (diffHoras < 24) status += ' hoje';
-                else if (diffHoras < 48) status += ' amanha';
-
-                let label = '📅 Agendado';
-                if (diffHoras < 0) label = '⏳ Passado';
-                else if (diffHoras < 24) label = '🔵 Hoje';
-                else if (diffHoras < 48) label = '🟡 Amanhã';
+                let statusClass = 'agendado';
+                let statusLabel = '📅 Agendado';
+                if (diffHoras < 0) { statusClass = 'passado';
+                    statusLabel = '⏳ Passado'; } else if (diffHoras < 24) { statusClass = 'hoje';
+                    statusLabel = '🔵 Hoje'; } else if (diffHoras < 48) { statusClass = 'amanha';
+                    statusLabel = '🟣 Amanhã'; }
 
                 return `
-                    <div class="appointment-item">
+                    <div class="list-item">
                         <div class="info">
                             <div class="nome">${item.medico}</div>
                             <div class="detalhes">
@@ -1221,7 +1606,7 @@
                             </div>
                         </div>
                         <div class="actions">
-                            <span class="${status}">${label}</span>
+                            <span class="status-tag ${statusClass}">${statusLabel}</span>
                             <button class="btn btn-danger btn-sm" onclick="deletarAgendamento(${item.id})">
                                 <i class="fas fa-times"></i>
                             </button>
@@ -1234,6 +1619,8 @@
         function renderizarRelatorios() {
             const container = document.getElementById('relatoriosList');
             const sorted = [...dados.relatorios].sort((a, b) => new Date(b.data) - new Date(a.data));
+
+            document.getElementById('qtdRelatorios').textContent = sorted.length;
 
             if (sorted.length === 0) {
                 container.innerHTML = `
@@ -1267,6 +1654,8 @@
             const container = document.getElementById('arquivosList');
             const sorted = [...dados.arquivos].sort((a, b) => new Date(b.data) - new Date(a.data));
 
+            document.getElementById('qtdArquivos').textContent = sorted.length;
+
             if (sorted.length === 0) {
                 container.innerHTML = `
                     <div class="empty-state">
@@ -1297,13 +1686,13 @@
                             <i class="fas ${icon}"></i>
                             <div>
                                 <div class="nome">${item.nome}</div>
-                                <div style="font-size:12px; color:#667788;">
+                                <div style="font-size:11px; color:#667788;">
                                     ${item.tamanho} • ${dataF}
                                 </div>
                             </div>
                         </div>
                         <div class="file-actions">
-                            <button class="btn btn-outline btn-sm" onclick="baixarArquivo('${item.nome}')">
+                            <button class="btn btn-outline btn-sm" onclick="mostrarNotificacao('📥 Download','Iniciando download de ${item.nome}')">
                                 <i class="fas fa-download"></i>
                             </button>
                             <button class="btn btn-danger btn-sm" onclick="deletarArquivo(${item.id})">
@@ -1316,16 +1705,32 @@
         }
 
         function atualizarResumo() {
-            document.getElementById('totalConsultas').textContent = dados.agendamentos.length;
-            document.getElementById('totalArquivos').textContent = dados.arquivos.length;
-            document.getElementById('totalRelatorios').textContent = dados.relatorios.length;
-
+            const total = dados.agendamentos.length;
             const agora = new Date();
-            const alertas = dados.agendamentos.filter(a => {
-                const diff = (new Date(a.data).getTime() - agora.getTime()) / (1000 * 60 * 60);
-                return diff > 0 && diff < 48;
+            const hoje = new Date(agora);
+            hoje.setHours(0, 0, 0, 0);
+            const amanha = new Date(hoje);
+            amanha.setDate(amanha.getDate() + 1);
+
+            let hojeCount = 0,
+                amanhaCount = 0,
+                alertaCount = 0;
+
+            dados.agendamentos.forEach(item => {
+                const d = new Date(item.data);
+                const dInicio = new Date(d);
+                dInicio.setHours(0, 0, 0, 0);
+                if (dInicio.getTime() === hoje.getTime()) hojeCount++;
+                if (dInicio.getTime() === amanha.getTime()) amanhaCount++;
+
+                const diff = (d.getTime() - agora.getTime()) / (1000 * 60 * 60);
+                if (diff > 0 && diff < 48) alertaCount++;
             });
-            document.getElementById('alertasPendentes').textContent = alertas.length;
+
+            document.getElementById('totalConsultas').textContent = total;
+            document.getElementById('hojeCount').textContent = hojeCount;
+            document.getElementById('amanhaCount').textContent = amanhaCount;
+            document.getElementById('alertaCount').textContent = alertaCount;
         }
 
         // ============================================================
@@ -1343,7 +1748,11 @@
         setDefaultDateTime();
         carregarDados();
 
-        setInterval(verificarNotificacoes, 30000);
+        // Verificar alertas a cada 30 segundos
+        setInterval(verificarAlertas, 30000);
+
+        // Verificar alertas imediatamente
+        setTimeout(verificarAlertas, 5000);
 
         // Enter para agendar
         document.addEventListener('keydown', (e) => {
@@ -1352,11 +1761,14 @@
             }
         });
 
-        console.log('🏥 Prontuário Digital - Lucas Mendes');
+        console.log('🏥 MedFlow Pro - Sistema de Prontuário Digital');
+        console.log('👤 Paciente: Lucas Mendes');
+        console.log('📋 CRAS: 277696');
         console.log('📊 Agendamentos:', dados.agendamentos.length);
         console.log('📋 Relatórios:', dados.relatorios.length);
         console.log('📎 Arquivos:', dados.arquivos.length);
         console.log('📱 WhatsApp: +55 12 98846-1978');
+        console.log('✅ Alertas automáticos ativados!');
     </script>
 
 </body>
